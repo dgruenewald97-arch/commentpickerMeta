@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gewinnspiel Picker</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #1a1a25;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --text: #f0f0f5;
+    --text2: #8888a0;
+    --text3: #55556a;
+    --accent: #6c63ff;
+    --accent2: #8b84ff;
+    --green: #22c55e;
+    --pink: #f472b6;
+    --red: #ef4444;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(108,99,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108,99,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none; z-index: 0;
+  }
+  .page { width: 100%; max-width: 760px; padding: 2.5rem 1.5rem 4rem; position: relative; z-index: 1; }
+
+  .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 2.5rem; }
+  .logo-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--pink));
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .logo-text { font-size: 17px; font-weight: 600; letter-spacing: -0.3px; }
+  .logo-text span { color: var(--accent2); }
+
+  .card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem;
+  }
+  .card-title {
+    font-size: 11px; font-weight: 500; color: var(--text3);
+    text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;
+  }
+
+  /* ─── TOKEN SETUP SCREEN ─── */
+  .setup-screen { max-width: 500px; margin: 0 auto; }
+  .setup-hero { text-align: center; margin-bottom: 2rem; }
+  .setup-hero .icon { font-size: 48px; margin-bottom: 1rem; }
+  .setup-hero h2 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+  .setup-hero p { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+  .token-input-wrap { position: relative; margin-bottom: 8px; }
+  .token-input-wrap input {
+    width: 100%; background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 44px 12px 14px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px; outline: none;
+    transition: border-color 0.15s;
+  }
+  .token-input-wrap input:focus { border-color: var(--accent); }
+  .token-input-wrap input::placeholder { color: var(--text3); }
+  .token-eye {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer;
+    color: var(--text3); font-size: 16px; padding: 4px;
+    transition: color 0.15s;
+  }
+  .token-eye:hover { color: var(--text2); }
+
+  .token-hint { font-size: 12px; color: var(--text3); margin-bottom: 1.25rem; line-height: 1.5; }
+  .token-hint a { color: var(--accent2); text-decoration: none; }
+  .token-hint a:hover { text-decoration: underline; }
+
+  .how-to-steps { margin: 1.25rem 0; }
+  .how-step {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 8px 0; border-bottom: 1px solid var(--border);
+  }
+  .how-step:last-child { border-bottom: none; }
+  .how-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(108,99,255,0.15); border: 1px solid rgba(108,99,255,0.3);
+    color: var(--accent2); font-size: 11px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .how-text { font-size: 13px; color: var(--text2); line-height: 1.5; }
+  .how-text b { color: var(--text); font-weight: 500; }
+  .how-text code {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    background: var(--bg3); padding: 1px 6px; border-radius: 4px; color: var(--accent2);
+  }
+
+  .platform-row { display: flex; gap: 8px; margin-bottom: 1.25rem; }
+  .plat-btn {
+    flex: 1; padding: 10px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--bg3);
+    color: var(--text2); font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    transition: all 0.15s;
+  }
+  .plat-btn:hover { border-color: var(--border2); color: var(--text); }
+  .plat-btn.active-fb { border-color: #1877F2; color: #1877F2; background: rgba(24,119,242,0.08); }
+  .plat-btn.active-ig { border-color: #d946ef; color: #e879f9; background: rgba(217,70,239,0.08); }
+
+  .field-label { font-size: 12px; color: var(--text2); margin-bottom: 6px; font-weight: 500; }
+  input[type=text], input[type=url] {
+    width: 100%; background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 10px 14px;
+    color: var(--text); font-family: 'DM Mono', monospace;
+    font-size: 13px; transition: border-color 0.15s; outline: none;
+  }
+  input[type=text]:focus, input[type=url]:focus { border-color: var(--accent); }
+  input::placeholder { color: var(--text3); }
+
+  .input-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: flex-end; }
+
+  .toggles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 1rem; }
+  .toggle-item {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 12px 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; transition: border-color 0.15s; user-select: none;
+  }
+  .toggle-item:hover { border-color: var(--border2); }
+  .toggle-item.on { border-color: rgba(108,99,255,0.4); background: rgba(108,99,255,0.05); }
+  .toggle-info { display: flex; flex-direction: column; gap: 2px; }
+  .toggle-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .toggle-desc { font-size: 11px; color: var(--text3); }
+  .toggle-switch {
+    width: 34px; height: 20px; background: var(--bg);
+    border: 1px solid var(--border2); border-radius: 10px;
+    position: relative; transition: background 0.2s; flex-shrink: 0;
+  }
+  .toggle-switch::after {
+    content: ''; position: absolute; top: 3px; left: 3px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--text3); transition: transform 0.2s, background 0.2s;
+  }
+  .toggle-item.on .toggle-switch { background: var(--accent); border-color: var(--accent); }
+  .toggle-item.on .toggle-switch::after { transform: translateX(14px); background: white; }
+
+  .winner-count-row { display: flex; align-items: center; gap: 10px; margin-top: 1rem; }
+  .winner-count-row label { font-size: 13px; color: var(--text2); white-space: nowrap; }
+  .winner-count-row input[type=number] {
+    width: 70px; background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 8px 10px;
+    color: var(--text); font-family: 'DM Mono', monospace; font-size: 13px; outline: none;
+  }
+  .winner-count-row input:focus { border-color: var(--accent); }
+
+  .btn { padding: 11px 22px; border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; border: none; transition: all 0.15s; display: inline-flex; align-items: center; gap: 7px; }
+  .btn-primary { background: var(--accent); color: white; width: 100%; justify-content: center; margin-top: 1.25rem; }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.3; transform: none; cursor: default; }
+  .btn-ghost { background: transparent; color: var(--text2); border: 1px solid var(--border); font-size: 13px; }
+  .btn-ghost:hover { border-color: var(--border2); color: var(--text); }
+  .btn-draw { background: linear-gradient(135deg, var(--accent), var(--pink)); color: white; width: 100%; justify-content: center; font-size: 15px; font-weight: 600; padding: 14px; margin-top: 1.25rem; }
+  .btn-draw:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-load { background: var(--accent); color: white; padding: 10px 18px; white-space: nowrap; border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; border: none; cursor: pointer; transition: all 0.15s; }
+  .btn-load:hover { background: var(--accent2); }
+  .btn-load:disabled { opacity: 0.35; cursor: default; }
+
+  .token-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(108,99,255,0.06); border: 1px solid rgba(108,99,255,0.18);
+    border-radius: var(--radius-sm); padding: 8px 14px;
+    margin-bottom: 1rem; font-size: 12px;
+  }
+  .token-bar-left { display: flex; align-items: center; gap: 8px; color: var(--text2); }
+  .token-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  .token-bar-right { color: var(--accent2); cursor: pointer; font-size: 12px; background: none; border: none; font-family: 'DM Sans', sans-serif; }
+  .token-bar-right:hover { text-decoration: underline; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 1rem; }
+  .stat-box { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; text-align: center; }
+  .stat-n { font-size: 26px; font-weight: 600; font-family: 'DM Mono', monospace; color: var(--text); }
+  .stat-l { font-size: 11px; color: var(--text3); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.07em; }
+
+  .comments-scroll { max-height: 260px; overflow-y: auto; }
+  .comments-scroll::-webkit-scrollbar { width: 4px; }
+  .comments-scroll::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+  .c-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .c-item:last-child { border-bottom: none; }
+  .c-avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--pink)); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: white; flex-shrink: 0; }
+  .c-body { flex: 1; min-width: 0; }
+  .c-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .c-text { font-size: 12px; color: var(--text2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c-badges { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
+  .badge { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 999px; border: 1px solid; }
+  .badge-mention { color: var(--accent2); border-color: rgba(108,99,255,0.3); background: rgba(108,99,255,0.08); }
+  .badge-follower { color: var(--green); border-color: rgba(34,197,94,0.3); background: rgba(34,197,94,0.08); }
+
+  .drumroll-wrap { text-align: center; padding: 2.5rem 1rem; }
+  .drumroll-name { font-size: 32px; font-weight: 600; font-family: 'DM Mono', monospace; color: var(--accent2); min-height: 44px; letter-spacing: -0.5px; }
+  .drumroll-sub { font-size: 13px; color: var(--text3); margin-bottom: 8px; }
+
+  .winner-wrap { text-align: center; padding: 1rem 0; }
+  .winner-crown { font-size: 42px; margin-bottom: 8px; }
+  .winner-name-big { font-size: 34px; font-weight: 600; letter-spacing: -1px; background: linear-gradient(135deg, var(--accent2), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 6px; }
+  .winner-comment-text { font-size: 14px; color: var(--text2); font-style: italic; max-width: 420px; margin: 0 auto 1rem; line-height: 1.5; }
+  .winner-badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .winner-badge-big { font-size: 12px; font-weight: 500; padding: 4px 14px; border-radius: 999px; border: 1px solid; }
+  .wbb-winner { color: var(--pink); border-color: rgba(244,114,182,0.4); background: rgba(244,114,182,0.1); }
+  .wbb-mention { color: var(--accent2); border-color: rgba(108,99,255,0.4); background: rgba(108,99,255,0.1); }
+  .wbb-follower { color: var(--green); border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.1); }
+
+  .multi-list { text-align: left; margin-top: 1rem; }
+  .multi-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .multi-row:last-child { border-bottom: none; }
+  .multi-num { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--text3); min-width: 22px; }
+  .multi-name { font-size: 14px; font-weight: 500; }
+  .multi-text { font-size: 12px; color: var(--text2); }
+
+  .action-row { display: flex; gap: 8px; margin-top: 1rem; }
+  .action-row .btn { flex: 1; justify-content: center; }
+
+  .status-line { font-size: 12px; color: var(--text3); margin-top: 8px; min-height: 18px; font-family: 'DM Mono', monospace; }
+  .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--border2); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; margin-right: 6px; vertical-align: middle; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .prog-bar { height: 3px; background: var(--border); border-radius: 2px; margin-top: 10px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--pink)); border-radius: 2px; transition: width 0.4s; }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 520px) {
+    .toggles-grid { grid-template-columns: 1fr; }
+    .platform-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="logo">
+    <div class="logo-icon">🎰</div>
+    <div class="logo-text">Gewinnspiel<span>Picker</span></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SCREEN 0 — TOKEN SETUP
+  ══════════════════════════════════════════════ -->
+  <div id="screenToken">
+    <div class="setup-screen">
+      <div class="setup-hero">
+        <div class="icon">🔑</div>
+        <h2>Access Token eingeben</h2>
+        <p>Füge deinen Facebook Page Access Token ein, um Kommentare automatisch zu laden.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Dein Access Token</div>
+        <div class="token-input-wrap">
+          <input type="password" id="tokenInput" placeholder="EAABwz..." />
+          <button class="token-eye" id="tokenEye" onclick="toggleTokenVis()">👁</button>
+        </div>
+        <div class="token-hint">
+          Dein Token wird <b>nur lokal in diesem Tab</b> gespeichert und niemals übertragen.<br>
+          <a href="#" onclick="toggleHowTo(); return false;">Wo bekomme ich den Token? ↓</a>
+        </div>
+
+        <div id="howToBox" class="hidden">
+          <div class="how-to-steps">
+            <div class="how-step">
+              <div class="how-num">1</div>
+              <div class="how-text">Gehe zum <b><a href="https://developers.facebook.com/tools/explorer/" target="_blank" style="color:var(--accent2);text-decoration:none;">Graph API Explorer</a></b> (developers.facebook.com/tools/explorer)</div>
+            </div>
+            <div class="how-step">
+              <div class="how-num">2</div>
+              <div class="how-text">Klicke oben rechts auf <b>„Generate Access Token"</b> und logge dich mit deinem Facebook-Konto ein</div>
+            </div>
+            <div class="how-step">
+              <div class="how-num">3</div>
+              <div class="how-text">Wähle unter <b>„Meta App"</b> deine App aus (oder erstelle eine kostenlose unter developers.facebook.com)</div>
+            </div>
+            <div class="how-step">
+              <div class="how-num">4</div>
+              <div class="how-text">Setze die Permissions: <code>pages_read_engagement</code> und <code>pages_read_user_content</code></div>
+            </div>
+            <div class="how-step">
+              <div class="how-num">5</div>
+              <div class="how-text">Kopiere den generierten Token und füge ihn oben ein</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="saveToken()">Token speichern & weiter →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SCREEN 1 — SETUP
+  ══════════════════════════════════════════════ -->
+  <div id="screenSetup" class="hidden">
+
+    <!-- Token Bar -->
+    <div class="token-bar">
+      <div class="token-bar-left">
+        <div class="token-dot"></div>
+        <span>Token aktiv</span>
+        <span style="color:var(--text3);font-family:'DM Mono',monospace;" id="tokenPreview"></span>
+      </div>
+      <button class="token-bar-right" onclick="changeToken()">Ändern</button>
+    </div>
+
+    <!-- Platform -->
+    <div class="card">
+      <div class="card-title">Plattform & Post</div>
+      <div class="platform-row">
+        <button class="plat-btn" id="btnFb" onclick="selectPlatform('fb')">📘 Facebook</button>
+        <button class="plat-btn" id="btnIg" onclick="selectPlatform('ig')">📸 Instagram</button>
+      </div>
+      <div class="field-label">Post-URL</div>
+      <div class="input-row">
+        <input type="url" id="postUrl" placeholder="Plattform wählen..." />
+        <button class="btn-load" id="btnLoad" onclick="loadComments()" disabled>Laden</button>
+      </div>
+      <div class="status-line" id="statusLine"></div>
+      <div class="prog-bar hidden" id="progBar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card">
+      <div class="card-title">Teilnahmebedingungen</div>
+      <div class="field-label">Kommentar muss enthalten (leer = alle)</div>
+      <input type="text" id="keywordInput" placeholder='z.B. "Ich nehme teil" oder @freund' />
+      <div class="toggles-grid">
+        <div class="toggle-item on" id="togUnique" onclick="toggleItem('togUnique')">
+          <div class="toggle-info"><div class="toggle-name">Nur 1× pro Person</div><div class="toggle-desc">Duplikate rausfiltern</div></div>
+          <div class="toggle-switch"></div>
+        </div>
+        <div class="toggle-item" id="togMention" onclick="toggleItem('togMention')">
+          <div class="toggle-info"><div class="toggle-name">Jemanden markiert</div><div class="toggle-desc">Muss @person enthalten</div></div>
+          <div class="toggle-switch"></div>
+        </div>
+        <div class="toggle-item" id="togFollower" onclick="toggleItem('togFollower')">
+          <div class="toggle-info"><div class="toggle-name">Folgt uns</div><div class="toggle-desc">Nur Follower / Fans</div></div>
+          <div class="toggle-switch"></div>
+        </div>
+        <div class="toggle-item" id="togMultiple" onclick="toggleItem('togMultiple')">
+          <div class="toggle-info"><div class="toggle-name">Mehrere Gewinner</div><div class="toggle-desc">Anzahl festlegen</div></div>
+          <div class="toggle-switch"></div>
+        </div>
+      </div>
+      <div class="winner-count-row hidden" id="winnerCountRow">
+        <label>Anzahl Gewinner:</label>
+        <input type="number" id="winnerCount" value="3" min="1" max="50">
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="btnNext" onclick="goToStep2()" disabled>Kommentare auswerten →</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SCREEN 2 — PARTICIPANTS
+  ══════════════════════════════════════════════ -->
+  <div id="screenParticipants" class="hidden">
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-n" id="statTotal">0</div><div class="stat-l">Kommentare</div></div>
+      <div class="stat-box"><div class="stat-n" id="statUnique">0</div><div class="stat-l">Personen</div></div>
+      <div class="stat-box"><div class="stat-n" id="statPool">0</div><div class="stat-l">Im Lostopf</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Teilnehmerliste</div>
+      <div class="comments-scroll" id="commentsList"></div>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-ghost" onclick="showScreen('screenSetup')">← Zurück</button>
+      <button class="btn btn-draw" onclick="startDraw()">🎰 Gewinner ziehen!</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SCREEN 3 — DRUM ROLL
+  ══════════════════════════════════════════════ -->
+  <div id="screenDrum" class="hidden">
+    <div class="card">
+      <div class="drumroll-wrap">
+        <div class="drumroll-sub">Ziehe Gewinner...</div>
+        <div class="drumroll-name" id="drumName">...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SCREEN 4 — WINNER
+  ══════════════════════════════════════════════ -->
+  <div id="screenWinner" class="hidden">
+    <div class="card">
+      <div class="winner-wrap">
+        <div class="winner-crown">🏆</div>
+        <div class="winner-name-big" id="winnerBig"></div>
+        <div class="winner-comment-text" id="winnerComText"></div>
+        <div class="winner-badges" id="winnerBadges"></div>
+        <div class="multi-list hidden" id="multiList">
+          <div class="card-title" style="margin-bottom:0.5rem;">Alle Gewinner</div>
+          <div id="multiListInner"></div>
+        </div>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-ghost" onclick="showScreen('screenParticipants')">← Zurück</button>
+      <button class="btn btn-ghost" onclick="startDraw()">Nochmal ziehen</button>
+    </div>
+  </div>
+
+</div>
+<script>
+let state = { token: '', platform: null, comments: [], pool: [], winners: [] };
+
+// ─── TOKEN SETUP ──────────────────────────────────────────────────────────────
+function saveToken() {
+  const val = document.getElementById('tokenInput').value.trim();
+  if (!val || val.length < 20) { alert('Bitte einen gültigen Token eingeben.'); return; }
+  state.token = val;
+  document.getElementById('tokenPreview').textContent = val.substring(0,6) + '••••••••' + val.slice(-4);
+  showScreen('screenSetup');
+}
+
+function changeToken() {
+  document.getElementById('tokenInput').value = state.token;
+  showScreen('screenToken');
+}
+
+function toggleTokenVis() {
+  const inp = document.getElementById('tokenInput');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function toggleHowTo() {
+  document.getElementById('howToBox').classList.toggle('hidden');
+}
+
+// ─── PLATFORM ─────────────────────────────────────────────────────────────────
+function selectPlatform(p) {
+  state.platform = p;
+  document.getElementById('btnFb').className = 'plat-btn' + (p==='fb' ? ' active-fb' : '');
+  document.getElementById('btnIg').className = 'plat-btn' + (p==='ig' ? ' active-ig' : '');
+  document.getElementById('postUrl').placeholder = p === 'fb'
+    ? 'https://www.facebook.com/SEITENNAME/posts/POSTID'
+    : 'https://www.instagram.com/p/SHORTCODE/';
+  document.getElementById('btnLoad').disabled = false;
+  setStatus('');
+}
+
+// ─── LOAD COMMENTS ────────────────────────────────────────────────────────────
+async function loadComments() {
+  const url = document.getElementById('postUrl').value.trim();
+  if (!url) { setStatus('Bitte eine URL eingeben.'); return; }
+  const parsed = extractPostId(url);
+  if (!parsed) { setStatus('URL konnte nicht erkannt werden.'); return; }
+
+  setStatus('<span class="spinner"></span>Kommentare werden geladen...');
+  showProg(true, 10);
+  document.getElementById('btnLoad').disabled = true;
+  state.comments = [];
+
+  try {
+    if (parsed.type === 'fb_post') await loadFbComments(parsed.id);
+    else await loadIgComments(parsed.code);
+    showProg(true, 100);
+    setStatus('✓ ' + state.comments.length + ' Kommentare geladen');
+    document.getElementById('btnNext').disabled = state.comments.length === 0;
+  } catch(e) {
+    setStatus('⚠ Fehler: ' + (e.message || 'Unbekannter Fehler'));
+  }
+  document.getElementById('btnLoad').disabled = false;
+  setTimeout(() => showProg(false), 1000);
+}
+
+function extractPostId(url) {
+  let m = url.match(/\/posts\/(\d+)/);
+  if (m) return { type: 'fb_post', id: m[1] };
+  m = url.match(/story_fbid=(\d+).*[?&]id=(\d+)/);
+  if (m) return { type: 'fb_post', id: m[2] + '_' + m[1] };
+  m = url.match(/\/p\/([A-Za-z0-9_-]+)/);
+  if (m) return { type: 'ig_shortcode', code: m[1] };
+  return null;
+}
+
+async function apiFetch(path, params) {
+  const q = new URLSearchParams({ ...params, access_token: state.token });
+  const res = await fetch('https://graph.facebook.com/v19.0' + path + '?' + q);
+  const data = await res.json();
+  if (data.error) throw new Error(data.error.message);
+  return data;
+}
+
+async function loadFbComments(postId) {
+  let after = null, loaded = 0;
+  do {
+    const params = { fields: 'from{name,id},message,created_time', limit: 100 };
+    if (after) params.after = after;
+    const res = await apiFetch('/' + postId + '/comments', params);
+    if (!res.data) break;
+    for (const c of res.data) {
+      state.comments.push({
+        name: c.from ? c.from.name : 'Unbekannt',
+        userId: c.from ? c.from.id : null,
+        text: c.message || '',
+        hasMention: /@\w/.test(c.message || ''),
+        isFollower: false
+      });
+    }
+    loaded += res.data.length;
+    showProg(true, Math.min(90, 10 + loaded / 2));
+    after = res.paging && res.paging.cursors ? res.paging.cursors.after : null;
+  } while (after);
+}
+
+async function loadIgComments(shortcode) {
+  // Get IG business account ID
+  const me = await apiFetch('/me/accounts', { fields: 'id,instagram_business_account,access_token' });
+  let igId = null, pageToken = state.token;
+  for (const page of (me.data || [])) {
+    if (page.instagram_business_account) {
+      igId = page.instagram_business_account.id;
+      if (page.access_token) pageToken = page.access_token;
+      break;
+    }
+  }
+  if (!igId) throw new Error('Kein Instagram Business-Konto gefunden. Seite muss mit IG verknüpft sein.');
+
+  const media = await apiFetch('/' + igId + '/media', { fields: 'id,shortcode' });
+  let mediaId = null;
+  for (const m of (media.data || [])) {
+    if (m.shortcode === shortcode) { mediaId = m.id; break; }
+  }
+  if (!mediaId) throw new Error('Post nicht gefunden. Stelle sicher, der Post gehört zu deinem Account.');
+
+  let after = null, loaded = 0;
+  do {
+    const params = { fields: 'from{username},text,timestamp', limit: 100 };
+    if (after) params.after = after;
+    const res = await apiFetch('/' + mediaId + '/comments', params);
+    if (!res.data) break;
+    for (const c of res.data) {
+      state.comments.push({
+        name: c.from ? '@' + c.from.username : 'Unbekannt',
+        userId: c.from ? c.from.username : null,
+        text: c.text || '',
+        hasMention: /@\w/.test(c.text || ''),
+        isFollower: false
+      });
+    }
+    loaded += res.data.length;
+    showProg(true, Math.min(90, 10 + loaded / 2));
+    after = res.paging && res.paging.cursors ? res.paging.cursors.after : null;
+  } while (after);
+}
+
+// ─── STEP 2 ───────────────────────────────────────────────────────────────────
+function goToStep2() {
+  if (!state.comments.length) return;
+  buildPool();
+  renderParticipants();
+  showScreen('screenParticipants');
+}
+
+function buildPool() {
+  const keyword = document.getElementById('keywordInput').value.trim().toLowerCase();
+  const unique = isOn('togUnique');
+  const mustMention = isOn('togMention');
+  const mustFollow = isOn('togFollower');
+
+  let pool = [...state.comments];
+  if (keyword) pool = pool.filter(c => c.text.toLowerCase().includes(keyword));
+  if (mustMention) pool = pool.filter(c => c.hasMention);
+  if (mustFollow) pool = pool.filter(c => c.isFollower);
+  if (unique) {
+    const seen = new Set();
+    pool = pool.filter(c => { const k = c.name.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+  }
+  state.pool = pool;
+
+  const uniqueNames = new Set(state.comments.map(c => c.name.toLowerCase())).size;
+  document.getElementById('statTotal').textContent = state.comments.length;
+  document.getElementById('statUnique').textContent = uniqueNames;
+  document.getElementById('statPool').textContent = pool.length;
+}
+
+function renderParticipants() {
+  document.getElementById('commentsList').innerHTML = state.pool.slice(0, 150).map(c => `
+    <div class="c-item">
+      <div class="c-avatar">${initials(c.name)}</div>
+      <div class="c-body">
+        <div class="c-name">${esc(c.name)}</div>
+        ${c.text ? `<div class="c-text">${esc(c.text.substring(0,90))}${c.text.length>90?'…':''}</div>` : ''}
+        <div class="c-badges">
+          ${c.hasMention ? '<span class="badge badge-mention">@ markiert</span>' : ''}
+          ${c.isFollower ? '<span class="badge badge-follower">Follower</span>' : ''}
+        </div>
+      </div>
+    </div>
+  `).join('') + (state.pool.length > 150 ? `<div style="text-align:center;padding:8px;font-size:12px;color:var(--text3)">… und ${state.pool.length-150} weitere</div>` : '');
+}
+
+// ─── DRAW ─────────────────────────────────────────────────────────────────────
+function startDraw() {
+  if (!state.pool.length) { alert('Keine Teilnehmer im Lostopf!'); return; }
+  showScreen('screenDrum');
+  const count = isOn('togMultiple') ? Math.min(parseInt(document.getElementById('winnerCount').value)||1, state.pool.length) : 1;
+  const shuffled = [...state.pool].sort(() => Math.random() - 0.5);
+  state.winners = shuffled.slice(0, count);
+
+  let tick = 0;
+  const el = document.getElementById('drumName');
+  const iv = setInterval(() => {
+    el.textContent = state.pool[Math.floor(Math.random() * state.pool.length)].name;
+    tick++;
+    if (tick >= 28) { clearInterval(iv); showWinner(); }
+  }, 75);
+}
+
+function showWinner() {
+  showScreen('screenWinner');
+  const w = state.winners;
+  document.getElementById('winnerBig').textContent = w[0].name;
+  document.getElementById('winnerComText').textContent = w[0].text ? '"' + w[0].text + '"' : '';
+  document.getElementById('winnerBadges').innerHTML =
+    '<span class="winner-badge-big wbb-winner">🏆 Gewinner</span>' +
+    (w[0].hasMention ? '<span class="winner-badge-big wbb-mention">@ Freund markiert</span>' : '') +
+    (w[0].isFollower ? '<span class="winner-badge-big wbb-follower">✓ Follower</span>' : '');
+  const multi = document.getElementById('multiList');
+  if (w.length > 1) {
+    document.getElementById('multiListInner').innerHTML = w.map((win, i) => `
+      <div class="multi-row">
+        <div class="multi-num">${i+1}.</div>
+        <div>
+          <div class="multi-name">${esc(win.name)}</div>
+          ${win.text ? `<div class="multi-text">"${esc(win.text.substring(0,60))}${win.text.length>60?'…':''}"</div>` : ''}
+        </div>
+      </div>`).join('');
+    multi.classList.remove('hidden');
+  } else { multi.classList.add('hidden'); }
+}
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function showScreen(id) {
+  ['screenToken','screenSetup','screenParticipants','screenDrum','screenWinner'].forEach(s => {
+    document.getElementById(s).classList.toggle('hidden', s !== id);
+  });
+}
+function toggleItem(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('on');
+  if (id === 'togMultiple') document.getElementById('winnerCountRow').classList.toggle('hidden', !el.classList.contains('on'));
+}
+function isOn(id) { return document.getElementById(id).classList.contains('on'); }
+function setStatus(msg) { document.getElementById('statusLine').innerHTML = msg; }
+function showProg(v, pct=0) {
+  document.getElementById('progBar').classList.toggle('hidden', !v);
+  document.getElementById('progFill').style.width = pct + '%';
+}
+function initials(n) { return n.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?'; }
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+</script>
+</body>
+</html>
