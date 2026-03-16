@@ -41,7 +41,7 @@
     pointer-events: none; z-index: 0;
   }
   .page { width: 100%; max-width: 760px; padding: 2.5rem 1.5rem 4rem; position: relative; z-index: 1; }
-
+ 
   .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 2.5rem; }
   .logo-icon {
     width: 36px; height: 36px; border-radius: 10px;
@@ -50,7 +50,7 @@
   }
   .logo-text { font-size: 17px; font-weight: 600; letter-spacing: -0.3px; }
   .logo-text span { color: var(--accent2); }
-
+ 
   .card {
     background: var(--bg2); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem;
@@ -59,14 +59,14 @@
     font-size: 11px; font-weight: 500; color: var(--text3);
     text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;
   }
-
+ 
   /* ─── TOKEN SETUP SCREEN ─── */
   .setup-screen { max-width: 500px; margin: 0 auto; }
   .setup-hero { text-align: center; margin-bottom: 2rem; }
   .setup-hero .icon { font-size: 48px; margin-bottom: 1rem; }
   .setup-hero h2 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
   .setup-hero p { font-size: 14px; color: var(--text2); line-height: 1.6; }
-
+ 
   .token-input-wrap { position: relative; margin-bottom: 8px; }
   .token-input-wrap input {
     width: 100%; background: var(--bg3);
@@ -87,11 +87,11 @@
     transition: color 0.15s;
   }
   .token-eye:hover { color: var(--text2); }
-
+ 
   .token-hint { font-size: 12px; color: var(--text3); margin-bottom: 1.25rem; line-height: 1.5; }
   .token-hint a { color: var(--accent2); text-decoration: none; }
   .token-hint a:hover { text-decoration: underline; }
-
+ 
   .how-to-steps { margin: 1.25rem 0; }
   .how-step {
     display: flex; gap: 12px; align-items: flex-start;
@@ -110,7 +110,7 @@
     font-family: 'DM Mono', monospace; font-size: 11px;
     background: var(--bg3); padding: 1px 6px; border-radius: 4px; color: var(--accent2);
   }
-
+ 
   .platform-row { display: flex; gap: 8px; margin-bottom: 1.25rem; }
   .plat-btn {
     flex: 1; padding: 10px; border-radius: var(--radius-sm);
@@ -123,7 +123,7 @@
   .plat-btn:hover { border-color: var(--border2); color: var(--text); }
   .plat-btn.active-fb { border-color: #1877F2; color: #1877F2; background: rgba(24,119,242,0.08); }
   .plat-btn.active-ig { border-color: #d946ef; color: #e879f9; background: rgba(217,70,239,0.08); }
-
+ 
   .field-label { font-size: 12px; color: var(--text2); margin-bottom: 6px; font-weight: 500; }
   input[type=text], input[type=url] {
     width: 100%; background: var(--bg3); border: 1px solid var(--border);
@@ -133,9 +133,9 @@
   }
   input[type=text]:focus, input[type=url]:focus { border-color: var(--accent); }
   input::placeholder { color: var(--text3); }
-
+ 
   .input-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: flex-end; }
-
+ 
   .toggles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 1rem; }
   .toggle-item {
     background: var(--bg3); border: 1px solid var(--border);
@@ -160,7 +160,7 @@
   }
   .toggle-item.on .toggle-switch { background: var(--accent); border-color: var(--accent); }
   .toggle-item.on .toggle-switch::after { transform: translateX(14px); background: white; }
-
+ 
   .winner-count-row { display: flex; align-items: center; gap: 10px; margin-top: 1rem; }
   .winner-count-row label { font-size: 13px; color: var(--text2); white-space: nowrap; }
   .winner-count-row input[type=number] {
@@ -169,7 +169,7 @@
     color: var(--text); font-family: 'DM Mono', monospace; font-size: 13px; outline: none;
   }
   .winner-count-row input:focus { border-color: var(--accent); }
-
+ 
   .btn { padding: 11px 22px; border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; border: none; transition: all 0.15s; display: inline-flex; align-items: center; gap: 7px; }
   .btn-primary { background: var(--accent); color: white; width: 100%; justify-content: center; margin-top: 1.25rem; }
   .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
@@ -181,7 +181,7 @@
   .btn-load { background: var(--accent); color: white; padding: 10px 18px; white-space: nowrap; border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; border: none; cursor: pointer; transition: all 0.15s; }
   .btn-load:hover { background: var(--accent2); }
   .btn-load:disabled { opacity: 0.35; cursor: default; }
-
+ 
   .token-bar {
     display: flex; align-items: center; justify-content: space-between;
     background: rgba(108,99,255,0.06); border: 1px solid rgba(108,99,255,0.18);
@@ -192,12 +192,12 @@
   .token-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
   .token-bar-right { color: var(--accent2); cursor: pointer; font-size: 12px; background: none; border: none; font-family: 'DM Sans', sans-serif; }
   .token-bar-right:hover { text-decoration: underline; }
-
+ 
   .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 1rem; }
   .stat-box { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; text-align: center; }
   .stat-n { font-size: 26px; font-weight: 600; font-family: 'DM Mono', monospace; color: var(--text); }
   .stat-l { font-size: 11px; color: var(--text3); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.07em; }
-
+ 
   .comments-scroll { max-height: 260px; overflow-y: auto; }
   .comments-scroll::-webkit-scrollbar { width: 4px; }
   .comments-scroll::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
@@ -211,11 +211,11 @@
   .badge { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 999px; border: 1px solid; }
   .badge-mention { color: var(--accent2); border-color: rgba(108,99,255,0.3); background: rgba(108,99,255,0.08); }
   .badge-follower { color: var(--green); border-color: rgba(34,197,94,0.3); background: rgba(34,197,94,0.08); }
-
+ 
   .drumroll-wrap { text-align: center; padding: 2.5rem 1rem; }
   .drumroll-name { font-size: 32px; font-weight: 600; font-family: 'DM Mono', monospace; color: var(--accent2); min-height: 44px; letter-spacing: -0.5px; }
   .drumroll-sub { font-size: 13px; color: var(--text3); margin-bottom: 8px; }
-
+ 
   .winner-wrap { text-align: center; padding: 1rem 0; }
   .winner-crown { font-size: 42px; margin-bottom: 8px; }
   .winner-name-big { font-size: 34px; font-weight: 600; letter-spacing: -1px; background: linear-gradient(135deg, var(--accent2), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 6px; }
@@ -225,25 +225,25 @@
   .wbb-winner { color: var(--pink); border-color: rgba(244,114,182,0.4); background: rgba(244,114,182,0.1); }
   .wbb-mention { color: var(--accent2); border-color: rgba(108,99,255,0.4); background: rgba(108,99,255,0.1); }
   .wbb-follower { color: var(--green); border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.1); }
-
+ 
   .multi-list { text-align: left; margin-top: 1rem; }
   .multi-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
   .multi-row:last-child { border-bottom: none; }
   .multi-num { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--text3); min-width: 22px; }
   .multi-name { font-size: 14px; font-weight: 500; }
   .multi-text { font-size: 12px; color: var(--text2); }
-
+ 
   .action-row { display: flex; gap: 8px; margin-top: 1rem; }
   .action-row .btn { flex: 1; justify-content: center; }
-
+ 
   .status-line { font-size: 12px; color: var(--text3); margin-top: 8px; min-height: 18px; font-family: 'DM Mono', monospace; }
   .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--border2); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; margin-right: 6px; vertical-align: middle; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .prog-bar { height: 3px; background: var(--border); border-radius: 2px; margin-top: 10px; overflow: hidden; }
   .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--pink)); border-radius: 2px; transition: width 0.4s; }
-
+ 
   .hidden { display: none !important; }
-
+ 
   @media (max-width: 520px) {
     .toggles-grid { grid-template-columns: 1fr; }
     .platform-row { flex-direction: column; }
@@ -252,12 +252,12 @@
 </head>
 <body>
 <div class="page">
-
+ 
   <div class="logo">
     <div class="logo-icon">🎰</div>
     <div class="logo-text">Gewinnspiel<span>Picker</span></div>
   </div>
-
+ 
   <!-- ══════════════════════════════════════════════
        SCREEN 0 — TOKEN SETUP
   ══════════════════════════════════════════════ -->
@@ -268,7 +268,7 @@
         <h2>Access Token eingeben</h2>
         <p>Füge deinen Facebook Page Access Token ein, um Kommentare automatisch zu laden.</p>
       </div>
-
+ 
       <div class="card">
         <div class="card-title">Dein Access Token</div>
         <div class="token-input-wrap">
@@ -277,44 +277,64 @@
         </div>
         <div class="token-hint">
           Dein Token wird <b>nur lokal in diesem Tab</b> gespeichert und niemals übertragen.<br>
-          <a href="#" onclick="toggleHowTo(); return false;">Wo bekomme ich den Token? ↓</a>
+          <a href="#" onclick="toggleHowTo(); return false;">Wie bekomme ich den Token? ↓</a>
         </div>
-
+ 
         <div id="howToBox" class="hidden">
           <div class="how-to-steps">
             <div class="how-step">
               <div class="how-num">1</div>
-              <div class="how-text">Gehe zum <b><a href="https://developers.facebook.com/tools/explorer/" target="_blank" style="color:var(--accent2);text-decoration:none;">Graph API Explorer</a></b> (developers.facebook.com/tools/explorer)</div>
+              <div class="how-text">Gehe zum <b><a href="https://developers.facebook.com/tools/explorer/" target="_blank" style="color:var(--accent2);text-decoration:none;">Graph API Explorer</a></b></div>
             </div>
             <div class="how-step">
               <div class="how-num">2</div>
-              <div class="how-text">Klicke oben rechts auf <b>„Generate Access Token"</b> und logge dich mit deinem Facebook-Konto ein</div>
+              <div class="how-text">Deine App auswählen → bei „User or Page" → <b>„Get User Access Token"</b></div>
             </div>
             <div class="how-step">
               <div class="how-num">3</div>
-              <div class="how-text">Wähle unter <b>„Meta App"</b> deine App aus (oder erstelle eine kostenlose unter developers.facebook.com)</div>
+              <div class="how-text">Permissions anhaken: <code>instagram_basic</code> und <code>instagram_manage_comments</code></div>
             </div>
             <div class="how-step">
               <div class="how-num">4</div>
-              <div class="how-text">Setze die Permissions: <code>pages_read_engagement</code> und <code>pages_read_user_content</code></div>
-            </div>
-            <div class="how-step">
-              <div class="how-num">5</div>
-              <div class="how-text">Kopiere den generierten Token und füge ihn oben ein</div>
+              <div class="how-text">Auf <b>„Generate Access Token"</b> klicken → Token hier einfügen</div>
             </div>
           </div>
         </div>
-
-        <button class="btn btn-primary" onclick="saveToken()">Token speichern & weiter →</button>
+ 
+        <div style="margin-top:1.25rem;">
+          <div class="card-title">Instagram Business Account ID</div>
+          <input type="text" id="igAccountId" placeholder="17841400000000000" style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--text);font-family:'DM Mono',monospace;font-size:13px;outline:none;" />
+          <div class="token-hint" style="margin-top:6px;">
+            <a href="#" onclick="toggleIgHelp(); return false;">Wo finde ich meine Account ID? ↓</a>
+          </div>
+          <div id="igHelpBox" class="hidden">
+            <div class="how-to-steps">
+              <div class="how-step">
+                <div class="how-num">1</div>
+                <div class="how-text">Gehe zum <a href="https://developers.facebook.com/tools/explorer/" target="_blank" style="color:var(--accent2);text-decoration:none;">Graph API Explorer</a>, Token generieren (s. oben)</div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">2</div>
+                <div class="how-text">Im Eingabefeld oben eingeben: <code>me?fields=instagram_business_account</code> → auf <b>„Submit"</b> klicken</div>
+              </div>
+              <div class="how-step">
+                <div class="how-num">3</div>
+                <div class="how-text">In der Antwort siehst du <code>"id": "178414..."</code> — diese Zahl hier einfügen</div>
+              </div>
+            </div>
+          </div>
+        </div>
+ 
+        <button class="btn btn-primary" onclick="saveToken()">Speichern & weiter →</button>
       </div>
     </div>
   </div>
-
+ 
   <!-- ══════════════════════════════════════════════
        SCREEN 1 — SETUP
   ══════════════════════════════════════════════ -->
   <div id="screenSetup" class="hidden">
-
+ 
     <!-- Token Bar -->
     <div class="token-bar">
       <div class="token-bar-left">
@@ -324,7 +344,7 @@
       </div>
       <button class="token-bar-right" onclick="changeToken()">Ändern</button>
     </div>
-
+ 
     <!-- Platform -->
     <div class="card">
       <div class="card-title">Plattform & Post</div>
@@ -340,7 +360,7 @@
       <div class="status-line" id="statusLine"></div>
       <div class="prog-bar hidden" id="progBar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
     </div>
-
+ 
     <!-- Filters -->
     <div class="card">
       <div class="card-title">Teilnahmebedingungen</div>
@@ -369,10 +389,10 @@
         <input type="number" id="winnerCount" value="3" min="1" max="50">
       </div>
     </div>
-
+ 
     <button class="btn btn-primary" id="btnNext" onclick="goToStep2()" disabled>Kommentare auswerten →</button>
   </div>
-
+ 
   <!-- ══════════════════════════════════════════════
        SCREEN 2 — PARTICIPANTS
   ══════════════════════════════════════════════ -->
@@ -391,7 +411,7 @@
       <button class="btn btn-draw" onclick="startDraw()">🎰 Gewinner ziehen!</button>
     </div>
   </div>
-
+ 
   <!-- ══════════════════════════════════════════════
        SCREEN 3 — DRUM ROLL
   ══════════════════════════════════════════════ -->
@@ -403,7 +423,7 @@
       </div>
     </div>
   </div>
-
+ 
   <!-- ══════════════════════════════════════════════
        SCREEN 4 — WINNER
   ══════════════════════════════════════════════ -->
@@ -425,34 +445,41 @@
       <button class="btn btn-ghost" onclick="startDraw()">Nochmal ziehen</button>
     </div>
   </div>
-
+ 
 </div>
 <script>
-let state = { token: '', platform: null, comments: [], pool: [], winners: [] };
-
+let state = { token: '', igAccountId: '', platform: null, comments: [], pool: [], winners: [] };
+ 
 // ─── TOKEN SETUP ──────────────────────────────────────────────────────────────
 function saveToken() {
   const val = document.getElementById('tokenInput').value.trim();
+  const igId = document.getElementById('igAccountId').value.trim();
   if (!val || val.length < 20) { alert('Bitte einen gültigen Token eingeben.'); return; }
   state.token = val;
+  state.igAccountId = igId;
   document.getElementById('tokenPreview').textContent = val.substring(0,6) + '••••••••' + val.slice(-4);
   showScreen('screenSetup');
 }
-
+ 
 function changeToken() {
   document.getElementById('tokenInput').value = state.token;
+  document.getElementById('igAccountId').value = state.igAccountId || '';
   showScreen('screenToken');
 }
-
+ 
 function toggleTokenVis() {
   const inp = document.getElementById('tokenInput');
   inp.type = inp.type === 'password' ? 'text' : 'password';
 }
-
+ 
 function toggleHowTo() {
   document.getElementById('howToBox').classList.toggle('hidden');
 }
-
+ 
+function toggleIgHelp() {
+  document.getElementById('igHelpBox').classList.toggle('hidden');
+}
+ 
 // ─── PLATFORM ─────────────────────────────────────────────────────────────────
 function selectPlatform(p) {
   state.platform = p;
@@ -464,19 +491,19 @@ function selectPlatform(p) {
   document.getElementById('btnLoad').disabled = false;
   setStatus('');
 }
-
+ 
 // ─── LOAD COMMENTS ────────────────────────────────────────────────────────────
 async function loadComments() {
   const url = document.getElementById('postUrl').value.trim();
   if (!url) { setStatus('Bitte eine URL eingeben.'); return; }
   const parsed = extractPostId(url);
   if (!parsed) { setStatus('URL konnte nicht erkannt werden.'); return; }
-
+ 
   setStatus('<span class="spinner"></span>Kommentare werden geladen...');
   showProg(true, 10);
   document.getElementById('btnLoad').disabled = true;
   state.comments = [];
-
+ 
   try {
     if (parsed.type === 'fb_post') await loadFbComments(parsed.id);
     else await loadIgComments(parsed.code);
@@ -489,7 +516,7 @@ async function loadComments() {
   document.getElementById('btnLoad').disabled = false;
   setTimeout(() => showProg(false), 1000);
 }
-
+ 
 function extractPostId(url) {
   let m = url.match(/\/posts\/(\d+)/);
   if (m) return { type: 'fb_post', id: m[1] };
@@ -499,7 +526,7 @@ function extractPostId(url) {
   if (m) return { type: 'ig_shortcode', code: m[1] };
   return null;
 }
-
+ 
 async function apiFetch(path, params) {
   const q = new URLSearchParams({ ...params, access_token: state.token });
   const res = await fetch('https://graph.facebook.com/v19.0' + path + '?' + q);
@@ -507,7 +534,7 @@ async function apiFetch(path, params) {
   if (data.error) throw new Error(data.error.message);
   return data;
 }
-
+ 
 async function loadFbComments(postId) {
   let after = null, loaded = 0;
   do {
@@ -529,37 +556,48 @@ async function loadFbComments(postId) {
     after = res.paging && res.paging.cursors ? res.paging.cursors.after : null;
   } while (after);
 }
-
+ 
 async function loadIgComments(shortcode) {
-  // Get IG business account ID
-  const me = await apiFetch('/me/accounts', { fields: 'id,instagram_business_account,access_token' });
-  let igId = null, pageToken = state.token;
-  for (const page of (me.data || [])) {
-    if (page.instagram_business_account) {
-      igId = page.instagram_business_account.id;
-      if (page.access_token) pageToken = page.access_token;
-      break;
-    }
+  // Use directly entered IG account ID — no /me/accounts needed
+  let igId = state.igAccountId;
+  if (!igId) {
+    // Try to auto-detect as fallback
+    try {
+      const me = await apiFetch('/me', { fields: 'instagram_business_account' });
+      igId = me.instagram_business_account && me.instagram_business_account.id;
+    } catch(e) {}
   }
-  if (!igId) throw new Error('Kein Instagram Business-Konto gefunden. Seite muss mit IG verknüpft sein.');
-
-  const media = await apiFetch('/' + igId + '/media', { fields: 'id,shortcode' });
+  if (!igId) throw new Error('Keine Instagram Account ID gefunden. Bitte im Token-Bildschirm eintragen (→ "Ändern").');
+ 
+  // Find media by shortcode
   let mediaId = null;
-  for (const m of (media.data || [])) {
-    if (m.shortcode === shortcode) { mediaId = m.id; break; }
-  }
-  if (!mediaId) throw new Error('Post nicht gefunden. Stelle sicher, der Post gehört zu deinem Account.');
-
-  let after = null, loaded = 0;
+  let after = null;
   do {
-    const params = { fields: 'from{username},text,timestamp', limit: 100 };
+    const params = { fields: 'id,shortcode', limit: 50 };
+    if (after) params.after = after;
+    const res = await apiFetch('/' + igId + '/media', params);
+    if (!res.data) break;
+    for (const m of res.data) {
+      if (m.shortcode === shortcode) { mediaId = m.id; break; }
+    }
+    if (mediaId) break;
+    after = res.paging && res.paging.cursors ? res.paging.cursors.after : null;
+  } while (after);
+ 
+  if (!mediaId) throw new Error('Post nicht gefunden. Stelle sicher, der Post gehört zu deinem Account und die Shortcode-URL ist korrekt.');
+ 
+  // Load comments
+  after = null;
+  let loaded = 0;
+  do {
+    const params = { fields: 'username,text,timestamp', limit: 100 };
     if (after) params.after = after;
     const res = await apiFetch('/' + mediaId + '/comments', params);
     if (!res.data) break;
     for (const c of res.data) {
       state.comments.push({
-        name: c.from ? '@' + c.from.username : 'Unbekannt',
-        userId: c.from ? c.from.username : null,
+        name: c.username ? '@' + c.username : 'Unbekannt',
+        userId: c.username || null,
         text: c.text || '',
         hasMention: /@\w/.test(c.text || ''),
         isFollower: false
@@ -570,7 +608,7 @@ async function loadIgComments(shortcode) {
     after = res.paging && res.paging.cursors ? res.paging.cursors.after : null;
   } while (after);
 }
-
+ 
 // ─── STEP 2 ───────────────────────────────────────────────────────────────────
 function goToStep2() {
   if (!state.comments.length) return;
@@ -578,13 +616,13 @@ function goToStep2() {
   renderParticipants();
   showScreen('screenParticipants');
 }
-
+ 
 function buildPool() {
   const keyword = document.getElementById('keywordInput').value.trim().toLowerCase();
   const unique = isOn('togUnique');
   const mustMention = isOn('togMention');
   const mustFollow = isOn('togFollower');
-
+ 
   let pool = [...state.comments];
   if (keyword) pool = pool.filter(c => c.text.toLowerCase().includes(keyword));
   if (mustMention) pool = pool.filter(c => c.hasMention);
@@ -594,13 +632,13 @@ function buildPool() {
     pool = pool.filter(c => { const k = c.name.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
   }
   state.pool = pool;
-
+ 
   const uniqueNames = new Set(state.comments.map(c => c.name.toLowerCase())).size;
   document.getElementById('statTotal').textContent = state.comments.length;
   document.getElementById('statUnique').textContent = uniqueNames;
   document.getElementById('statPool').textContent = pool.length;
 }
-
+ 
 function renderParticipants() {
   document.getElementById('commentsList').innerHTML = state.pool.slice(0, 150).map(c => `
     <div class="c-item">
@@ -616,7 +654,7 @@ function renderParticipants() {
     </div>
   `).join('') + (state.pool.length > 150 ? `<div style="text-align:center;padding:8px;font-size:12px;color:var(--text3)">… und ${state.pool.length-150} weitere</div>` : '');
 }
-
+ 
 // ─── DRAW ─────────────────────────────────────────────────────────────────────
 function startDraw() {
   if (!state.pool.length) { alert('Keine Teilnehmer im Lostopf!'); return; }
@@ -624,7 +662,7 @@ function startDraw() {
   const count = isOn('togMultiple') ? Math.min(parseInt(document.getElementById('winnerCount').value)||1, state.pool.length) : 1;
   const shuffled = [...state.pool].sort(() => Math.random() - 0.5);
   state.winners = shuffled.slice(0, count);
-
+ 
   let tick = 0;
   const el = document.getElementById('drumName');
   const iv = setInterval(() => {
@@ -633,7 +671,7 @@ function startDraw() {
     if (tick >= 28) { clearInterval(iv); showWinner(); }
   }, 75);
 }
-
+ 
 function showWinner() {
   showScreen('screenWinner');
   const w = state.winners;
@@ -656,7 +694,7 @@ function showWinner() {
     multi.classList.remove('hidden');
   } else { multi.classList.add('hidden'); }
 }
-
+ 
 // ─── HELPERS ─────────────────────────────────────────────────────────────────
 function showScreen(id) {
   ['screenToken','screenSetup','screenParticipants','screenDrum','screenWinner'].forEach(s => {
